@@ -1,0 +1,13 @@
+image: Visual Studio 2022
+platform: x64
+configuration: Release
+
+before_build:
+  - cmd: cd ApplicationLoopback && nuget restore ApplicationLoopback.vcxproj -PackagesDirectory packages
+
+build_script:
+  - cmd: cd ApplicationLoopback && msbuild ApplicationLoopback.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+
+artifacts:
+  - path: ApplicationLoopback\x64\Release\ApplicationLoopback.exe
+    name: ApplicationLoopback-x64
