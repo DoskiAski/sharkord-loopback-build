@@ -1,0 +1,31 @@
+name: Build ApplicationLoopback (with exclude mode)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        working-directory: ApplicationLoopback
+        run: nuget restore ApplicationLoopback.vcxproj -PackagesDirectory packages
+
+      - name: Build x64 Release
+        working-directory: ApplicationLoopback
+        run: msbuild ApplicationLoopback.vcxproj /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: ApplicationLoopback-x64
+          path: ApplicationLoopback/x64/Release/ApplicationLoopback.exe
